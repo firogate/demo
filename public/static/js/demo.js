@@ -23,6 +23,116 @@
     return Math.max(1, Math.round(ms / 3600000));
   }
 
+  function formatNum(value, decimals) {
+    var v = Number(value);
+    if (!isFinite(v)) v = 0;
+    var d = decimals > 0 ? decimals : 0;
+    return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  function seedNumber(el) {
+    if (!el || el._fgTargetText) return;
+    var txt = (el.textContent || '').trim();
+    if (!/^[0-9][0-9,.]*$/.test(txt)) return;
+    var num = parseFloat(txt.replace(/,/g, ''));
+    if (!isFinite(num)) return;
+    var dec = (txt.split('.')[1] || '').length;
+    fgNumericText(el, num, dec, '');
+  }
+
+  function fgNumericText(node, target, decimals, suffix) {
+    if (!node) return;
+    var newText = formatNum(target, decimals) + (suffix || '');
+    var prevText = node._fgTargetText;
+    if (prevText === undefined) prevText = node.dataset.fgText || '';
+    node._fgTargetText = newText;
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      node.textContent = newText;
+      node.dataset.fgText = newText;
+      return;
+    }
+
+    var isDigit = function (c) { return c >= '0' && c <= '9'; };
+    var sameLen = prevText.length === newText.length;
+    var frag = document.createDocumentFragment();
+    var changed = 0;
+    var lastDelay = 0;
+
+    for (var i = 0; i < newText.length; i++) {
+      var nc = newText.charAt(i);
+      if (!isDigit(nc)) {
+        frag.appendChild(document.createTextNode(nc));
+        continue;
+      }
+      var oc = '0';
+      if (sameLen) {
+        var pc = prevText.charAt(i);
+        oc = isDigit(pc) ? pc : '0';
+      }
+      if (oc === nc) {
+        frag.appendChild(document.createTextNode(nc));
+        continue;
+      }
+      var delay = changed * 16;
+      changed++;
+      lastDelay = delay;
+
+      var digit = el('span', 'fg-num-digit');
+      var ghost = el('span', 'fg-num-ghost', nc);
+      ghost.setAttribute('aria-hidden', 'true');
+      var clip = el('span', 'fg-num-clip');
+      var oldD = el('span', 'fg-num-old', oc);
+      oldD.setAttribute('aria-hidden', 'true');
+      oldD.style.animationDelay = delay + 'ms';
+      var newD = el('span', 'fg-num-new', nc);
+      newD.setAttribute('aria-hidden', 'true');
+      newD.style.animationDelay = delay + 'ms';
+      clip.appendChild(oldD);
+      clip.appendChild(newD);
+      digit.appendChild(ghost);
+      digit.appendChild(clip);
+      frag.appendChild(digit);
+    }
+
+    clearTimeout(node._fgTimer);
+    var gen = (node._fgGen || 0) + 1;
+    node._fgGen = gen;
+    node.setAttribute('aria-label', newText);
+    node.textContent = '';
+    node.appendChild(frag);
+
+    if (!changed) {
+      node.textContent = newText;
+      node.dataset.fgText = newText;
+      return;
+    }
+
+    node._fgTimer = setTimeout(function () {
+      if (node._fgGen !== gen) return;
+      node.textContent = newText;
+      node.dataset.fgText = newText;
+    }, lastDelay + 160);
+  }
+
+  function installNumericText() {
+    var original = window.anCountTo;
+    if (typeof original === 'function' && !original._fgWrapped) {
+      var wrapped = function (elem, target, duration, decimals, suffix) {
+        if (elem && elem.classList && elem.classList.contains('fg-num')) {
+          fgNumericText(elem, target, decimals, suffix);
+          return;
+        }
+        return original(elem, target, duration, decimals, suffix);
+      };
+      wrapped._fgWrapped = true;
+      window.anCountTo = wrapped;
+    }
+    var nodes = document.querySelectorAll('.fg-num');
+    for (var i = 0; i < nodes.length; i++) seedNumber(nodes[i]);
+  }
+
   function dashboard() {
     var main = document.querySelector('main.main');
     if (!main) return;
@@ -277,6 +387,8 @@
     if (path === '/dashboard' || path.indexOf('/dashboard/') === 0) dashboard();
     else if (path.indexOf('/invoice/') === 0) checkout();
   }
+
+  installNumericText();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

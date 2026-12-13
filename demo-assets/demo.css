@@ -78,3 +78,27 @@ body.fg-float-on { padding-bottom: 150px; }
 .dm-inline .dm-pay-row { flex-basis: 100%; flex-wrap: wrap; }
 .dm-inline .dm-btn { flex: 1 1 140px; color: var(--t1, #E8EEEE); border-color: var(--bw2, rgba(255,255,255,.16)); }
 .dm-inline .dm-btn-main { color: #fff; }
+
+.fg-num-digit { display: inline-block; position: relative; vertical-align: baseline; }
+.fg-num-ghost { visibility: hidden; }
+.fg-num-clip { position: absolute; inset: 0; overflow: hidden; }
+.fg-num-old, .fg-num-new {
+  position: absolute; inset: 0; text-align: center;
+  will-change: transform, opacity, filter;
+  animation-duration: 100ms;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  animation-fill-mode: both;
+}
+.fg-num-old { animation-name: fgNumOut; }
+.fg-num-new { animation-name: fgNumIn; }
+@keyframes fgNumOut {
+  from { transform: translateY(0) scale(1); filter: blur(0); opacity: 1; }
+  to   { transform: translateY(-110%) scale(.6); filter: blur(1.5px); opacity: 0; }
+}
+@keyframes fgNumIn {
+  from { transform: translateY(110%) scale(.6); filter: blur(1.5px); opacity: 0; }
+  to   { transform: translateY(0) scale(1); filter: blur(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-num-old, .fg-num-new { animation: none; }
+}

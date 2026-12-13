@@ -155,7 +155,7 @@ export async function startDemo({ env, request, url }) {
 
 const PRODUCTS = [['Espresso beans 1kg', 4.2], ['Monthly hosting', 12.5], ['Logo design', 38], ['Ebook bundle', 2.4], ['VPN 1 year', 9.9],
   ['Concert ticket', 16], ['Domain renewal', 3.1], ['Online course', 24], ['T-shirt', 5.6], ['Server credits', 18.75]];
-const EMAILS = ['sara@example.com', 'omar@example.com', 'lee@example.com', 'nina@example.com', null, null];
+const EMAILS = ['sara@example.com', 'unibalu@example.com', 'lee@example.com', 'nina@example.com', null, null];
 
 async function seed(env, sb) {
   const now = Date.now();
