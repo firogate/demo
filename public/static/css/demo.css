@@ -85,10 +85,3 @@ body.fg-float-on { padding-bottom: 150px; }
   will-change: transform, filter, opacity;
 }
 .fg-roll .fg-ruler { position: static; visibility: hidden; white-space: pre; }
-.dm-bar-r { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-.dm-slow {
-  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-  font-size: .78rem; color: var(--t3, #7D888B); cursor: pointer; user-select: none;
-}
-.dm-slow input { margin: 0; cursor: pointer; accent-color: var(--brand, #00A2A7); }
-@media (max-width: 640px) { .dm-bar-r { gap: 8px; } .dm-slow { font-size: .72rem; } }

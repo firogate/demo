@@ -32,7 +32,7 @@
     stagger: 25,         // ms left→right
     maxStagger: 34,
   };
-  var numericSpeed = 1;
+  var numericSpeed = 8;
   var numericInstances = new Set();
   var numericMap = new WeakMap();
 
@@ -58,6 +58,8 @@
     this.widths = new Map();
     el.textContent = "";
     el.classList.add("fg-roll");
+    el.style.position = "relative";
+    el.style.display = "inline-block";
     var cs = getComputedStyle(el);
     this.em = parseFloat(cs.fontSize) || 16;
     var lh = parseFloat(cs.lineHeight);
@@ -66,6 +68,7 @@
     this.ruler = document.createElement("span");
     this.ruler.className = "fg-ruler";
     this.ruler.style.visibility = "hidden";
+    this.ruler.style.whiteSpace = "pre";
     this.ruler.setAttribute("aria-hidden", "true");
     el.append(this.ruler);
     numericInstances.add(this);
@@ -91,15 +94,25 @@
     var total = widths.reduce(function (a, b) { return a + b; }, 0);
     this.el.style.width = total + "px";
     var x = 0;
-    return widths.map(function (w) { var at = { x: x, w: w }; x += w; return at; });
+    var ats = widths.map(function (w) { var at = { x: x, w: w }; x += w; return at; });
+    this.ruler.textContent = "\u200b";
+    return ats;
   };
   NumericText.prototype.glyph = function (ch, at) {
     var node = document.createElement("span");
     node.className = "fg-g";
     node.textContent = ch;
+    node.style.position = "absolute";
+    node.style.top = "0";
+    node.style.left = "0";
+    node.style.whiteSpace = "pre";
+    node.style.textAlign = "center";
     this.el.append(node);
     var rest = { y: 0, s: 1, b: 0, o: 1 };
     return { node: node, ch: ch, x: at.x, w: at.w, now: Object.assign({}, rest), from: Object.assign({}, rest), to: rest, start: 0, xFrom: at.x, xStart: -1e9 };
+  };
+  NumericText.prototype.reorder = function () {
+    for (var i = 0; i < this.slots.length; i++) this.el.append(this.slots[i].node);
   };
   NumericText.prototype.away = function (sign, scale) {
     return { y: sign * ROLL.travel, s: scale, b: ROLL.blur, o: 0 };
@@ -148,6 +161,7 @@
 
     this.slots = next;
     this.text = text;
+    this.reorder();
     this.step(now);
   };
   NumericText.prototype.leave = function (g, start, instant) {
@@ -189,9 +203,43 @@
   };
   NumericText.prototype.seed = function (text) {
     this.clear();
-    var zero = Array.from(text).map(function (c) { return /\d/.test(c) ? "0" : c; }).join("");
-    this.set(zero, false);
-    this.set(text, true);
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      this.set(text, false);
+      return;
+    }
+    var now = performance.now();
+    var at = this.layout(text);
+    var next = [];
+    var order = 0;
+    for (var i = 0; i < text.length; i++) {
+      var g = this.glyph(text[i], at[i]);
+      var wait = Math.min(order++ * ROLL.stagger, ROLL.maxStagger) * numericSpeed;
+      g.from = this.away(1, ROLL.enterScale);
+      g.now = Object.assign({}, g.from);
+      g.start = now + wait;
+      next.push(g);
+    }
+    this.slots = next;
+    this.text = text;
+    this.reorder();
+    this.step(now);
+  };
+  NumericText.prototype.isValid = function () {
+    if (this.ruler.parentNode !== this.el) return false;
+    for (var i = 0; i < this.slots.length; i++) {
+      if (this.slots[i].node.parentNode !== this.el) return false;
+    }
+    return true;
+  };
+  NumericText.prototype.destroy = function () {
+    cancelAnimationFrame(this.frame);
+    var all = this.slots.concat(Array.from(this.leaving));
+    for (var i = 0; i < all.length; i++) all[i].node.remove();
+    if (this.ruler.parentNode === this.el) this.ruler.remove();
+    this.slots = [];
+    this.leaving.clear();
+    this.text = "";
+    numericInstances.delete(this);
   };
   NumericText.prototype.relayout = function () {
     var text = this.text;
@@ -215,6 +263,11 @@
     if (!elem) return;
     var text = formatNumber(target, decimals) + (suffix || "");
     var inst = numericMap.get(elem);
+    if (inst && !inst.isValid()) {
+      inst.destroy();
+      numericMap.delete(elem);
+      inst = null;
+    }
     if (!inst) {
       var cur = (elem.textContent || "").trim();
       inst = new NumericText(elem);
@@ -225,13 +278,20 @@
     else inst.set(text, true);
   }
   function seedNumber(elem) {
-    if (!elem || numericMap.has(elem)) return;
+    if (!elem) return;
+    var inst = numericMap.get(elem);
+    if (inst && !inst.isValid()) {
+      inst.destroy();
+      numericMap.delete(elem);
+      inst = null;
+    }
+    if (inst) return;
     var txt = (elem.textContent || "").trim();
     if (!/^[0-9][0-9,.]*$/.test(txt)) return;
     var num = parseFloat(txt.replace(/,/g, ""));
     if (!isFinite(num)) return;
     var dec = (txt.split(".")[1] || "").length;
-    var inst = new NumericText(elem);
+    inst = new NumericText(elem);
     numericMap.set(elem, inst);
     inst.seed(formatNumber(num, dec));
   }
@@ -275,27 +335,8 @@
       post('/api/auth/logout').then(function () { location.href = '/'; });
     });
 
-    var right = el('div', 'dm-bar-r');
-    var slowLabel = el('label', 'dm-slow');
-    var slow = document.createElement('input');
-    slow.type = 'checkbox';
-    slow.id = 'dm-slow';
-    slowLabel.appendChild(slow);
-    slowLabel.appendChild(document.createTextNode(' ' + tr('Slow motion (8×)')));
-    slowLabel.title = tr('Slow motion (8×), to inspect the roll');
-    slow.addEventListener('change', function () {
-      numericSpeed = slow.checked ? 8 : 1;
-      if (slow.checked) {
-        var earn = document.getElementById('ov-earned');
-        var inst = earn && numericMap.get(earn);
-        if (inst && inst.text) inst.seed(inst.text);
-      }
-    });
-    right.appendChild(slowLabel);
-    right.appendChild(end);
-
     bar.appendChild(left);
-    bar.appendChild(right);
+    bar.appendChild(end);
     main.insertBefore(bar, main.firstChild);
 
     fetch('/api/demo/session', { credentials: 'include', cache: 'no-store' })
