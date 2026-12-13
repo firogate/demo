@@ -12,6 +12,18 @@ PUBLIC = ROOT / "public"
 PAGES = PUBLIC / "_pages"
 DEMO_ASSETS = ROOT / "demo-assets"
 
+PRUNE_IMAGES = ("bg.jpg", "bg2.jpg", "landing", "mascot")
+
+
+def _prune_images(static_out: Path) -> None:
+    images = static_out / "images"
+    for name in PRUNE_IMAGES:
+        target = images / name
+        if target.is_dir():
+            shutil.rmtree(target)
+        elif target.exists():
+            target.unlink()
+
 
 def main(ce_path: str) -> None:
     ce = Path(ce_path).resolve()
@@ -22,6 +34,7 @@ def main(ce_path: str) -> None:
     if static_out.exists():
         shutil.rmtree(static_out)
     shutil.copytree(ce / "static", static_out, ignore=shutil.ignore_patterns("*.map", ".DS_Store"))
+    _prune_images(static_out)
     PAGES.mkdir(parents=True, exist_ok=True)
     for f in DEMO_ASSETS.iterdir():
         dest = {".js": static_out / "js", ".css": static_out / "css", ".html": PAGES}[f.suffix]

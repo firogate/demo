@@ -23,105 +23,224 @@
     return Math.max(1, Math.round(ms / 3600000));
   }
 
-  function formatNum(value, decimals) {
+  var ROLL = {
+    duration: 100,       // ms
+    travel: 0.44,        // em the glyph moves
+    blur: 0.12,          // em of blur at the far end
+    enterScale: 0.6,
+    leaveScale: 0.45,
+    stagger: 25,         // ms left→right
+    maxStagger: 34,
+  };
+  var numericSpeed = 1;
+  var numericInstances = new Set();
+  var numericMap = new WeakMap();
+
+  function easeInOut(x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var lo = 0, hi = 1, t = x;
+    for (var i = 0; i < 20; i++) {
+      t = (lo + hi) / 2;
+      var u = 1 - t;
+      if (3 * u * u * t * .42 + 3 * u * t * t * .58 + t * t * t < x) lo = t; else hi = t;
+    }
+    return t * t * (3 - 2 * t);
+  }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+
+  function NumericText(el) {
+    this.el = el;
+    this.text = "";
+    this.slots = [];
+    this.leaving = new Set();
+    this.frame = 0;
+    this.widths = new Map();
+    el.textContent = "";
+    el.classList.add("fg-roll");
+    var cs = getComputedStyle(el);
+    this.em = parseFloat(cs.fontSize) || 16;
+    var lh = parseFloat(cs.lineHeight);
+    if (!isFinite(lh)) lh = this.em * 1.2;
+    el.style.height = lh + "px";
+    this.ruler = document.createElement("span");
+    this.ruler.className = "fg-ruler";
+    this.ruler.style.visibility = "hidden";
+    this.ruler.setAttribute("aria-hidden", "true");
+    el.append(this.ruler);
+    numericInstances.add(this);
+  }
+  NumericText.prototype.width = function (ch) {
+    if (!this.widths.has(ch)) {
+      var self = this;
+      var measure = function (c) { self.ruler.textContent = c; return self.ruler.getBoundingClientRect().width; };
+      if (/\d/.test(ch)) {
+        var m = 0;
+        "0123456789".split("").forEach(function (d) { m = Math.max(m, measure(d)); });
+        this.widths.set(ch, m);
+      } else {
+        this.widths.set(ch, measure(ch));
+      }
+    }
+    return this.widths.get(ch);
+  };
+  NumericText.prototype.layout = function (text) {
+    if (this.ruler.parentNode !== this.el) this.el.append(this.ruler);
+    var self = this;
+    var widths = Array.from(text).map(function (c) { return self.width(c); });
+    var total = widths.reduce(function (a, b) { return a + b; }, 0);
+    this.el.style.width = total + "px";
+    var x = 0;
+    return widths.map(function (w) { var at = { x: x, w: w }; x += w; return at; });
+  };
+  NumericText.prototype.glyph = function (ch, at) {
+    var node = document.createElement("span");
+    node.className = "fg-g";
+    node.textContent = ch;
+    this.el.append(node);
+    var rest = { y: 0, s: 1, b: 0, o: 1 };
+    return { node: node, ch: ch, x: at.x, w: at.w, now: Object.assign({}, rest), from: Object.assign({}, rest), to: rest, start: 0, xFrom: at.x, xStart: -1e9 };
+  };
+  NumericText.prototype.away = function (sign, scale) {
+    return { y: sign * ROLL.travel, s: scale, b: ROLL.blur, o: 0 };
+  };
+  NumericText.prototype.set = function (text, animate) {
+    if (animate === undefined) animate = true;
+    if (text === this.text) return;
+    var now = performance.now();
+    this.step(now);
+    var old = this.text, at = this.layout(text);
+    var instant = !animate || !old || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    var head = 0, tail = 0;
+    while (head < old.length && head < text.length && old[head] === text[head]) head++;
+    while (tail < old.length - head && tail < text.length - head && old.at(-1 - tail) === text.at(-1 - tail)) tail++;
+
+    var next = [];
+    var order = 0;
+    for (var i = 0; i < text.length; i++) {
+      var kept = i < head ? this.slots[i]
+               : i >= text.length - tail ? this.slots[old.length - (text.length - i)] : null;
+      if (kept) {
+        if (kept.x !== at[i].x) { kept.xFrom = kept.drawnX !== undefined ? kept.drawnX : kept.x; kept.xStart = instant ? -1e9 : now; kept.x = at[i].x; }
+        next.push(kept);
+        continue;
+      }
+      var prev = i < old.length - tail ? this.slots[i] : null;
+      var wait = Math.min(order++ * ROLL.stagger, ROLL.maxStagger) * numericSpeed;
+
+      if (!instant && prev && prev.now.o < 0.5) {
+        prev.node.textContent = text[i]; prev.ch = text[i];
+        prev.x = prev.xFrom = at[i].x; prev.w = at[i].w;
+        next.push(prev);
+        continue;
+      }
+      if (prev) this.leave(prev, now + wait, instant);
+      var g = this.glyph(text[i], at[i]);
+      if (!instant) {
+        g.from = this.away(1, ROLL.enterScale);
+        g.now = Object.assign({}, g.from);
+        g.start = now + wait;
+      }
+      next.push(g);
+    }
+    for (var j = text.length - tail; j < old.length - tail; j++) this.leave(this.slots[j], now, instant);
+
+    this.slots = next;
+    this.text = text;
+    this.step(now);
+  };
+  NumericText.prototype.leave = function (g, start, instant) {
+    if (instant) { g.node.remove(); return; }
+    g.from = Object.assign({}, g.now);
+    g.to = this.away(-1, ROLL.leaveScale);
+    g.start = start;
+    this.leaving.add(g);
+  };
+  NumericText.prototype.step = function (now) {
+    cancelAnimationFrame(this.frame);
+    var duration = ROLL.duration * numericSpeed, em = this.em;
+    var busy = false;
+    var self = this;
+    var draw = function (g) {
+      var t = (now - g.start) / duration, k = easeInOut(t);
+      for (var key in g.now) g.now[key] = lerp(g.from[key], g.to[key], k);
+      var xt = (now - g.xStart) / duration;
+      g.drawnX = lerp(g.xFrom, g.x, easeInOut(xt));
+      if (t < 1 || xt < 1) busy = true;
+      var s = g.node.style;
+      s.width = g.w + "px";
+      s.transform = "translate(" + g.drawnX + "px, " + (g.now.y * em) + "px) scale(" + g.now.s + ")";
+      s.filter = g.now.b > 0.001 ? "blur(" + (g.now.b * em) + "px)" : "none";
+      s.opacity = g.now.o;
+      return t >= 1;
+    };
+    this.slots.forEach(draw);
+    this.leaving.forEach(function (g) { if (draw(g)) { g.node.remove(); self.leaving.delete(g); } });
+    if (busy) this.frame = requestAnimationFrame(function (t) { self.step(t); });
+  };
+  NumericText.prototype.clear = function () {
+    var all = this.slots.concat(Array.from(this.leaving));
+    for (var i = 0; i < all.length; i++) all[i].node.remove();
+    this.slots = [];
+    this.leaving.clear();
+    this.text = "";
+    cancelAnimationFrame(this.frame);
+  };
+  NumericText.prototype.seed = function (text) {
+    this.clear();
+    var zero = Array.from(text).map(function (c) { return /\d/.test(c) ? "0" : c; }).join("");
+    this.set(zero, false);
+    this.set(text, true);
+  };
+  NumericText.prototype.relayout = function () {
+    var text = this.text;
+    var cs = getComputedStyle(this.el);
+    this.em = parseFloat(cs.fontSize) || this.em;
+    var lh = parseFloat(cs.lineHeight);
+    if (!isFinite(lh)) lh = this.em * 1.2;
+    this.el.style.height = lh + "px";
+    this.widths.clear();
+    this.clear();
+    if (text) this.set(text, false);
+  };
+
+  function formatNumber(value, decimals) {
     var v = Number(value);
     if (!isFinite(v)) v = 0;
     var d = decimals > 0 ? decimals : 0;
-    return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    return v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   }
-
-  function seedNumber(el) {
-    if (!el || el._fgTargetText) return;
-    var txt = (el.textContent || '').trim();
+  function rollNumber(elem, target, decimals, suffix) {
+    if (!elem) return;
+    var text = formatNumber(target, decimals) + (suffix || "");
+    var inst = numericMap.get(elem);
+    if (!inst) {
+      var cur = (elem.textContent || "").trim();
+      inst = new NumericText(elem);
+      numericMap.set(elem, inst);
+      if (/^[0-9][0-9,.]*$/.test(cur)) inst.set(cur, false);
+    }
+    if (!inst.text) inst.seed(text);
+    else inst.set(text, true);
+  }
+  function seedNumber(elem) {
+    if (!elem || numericMap.has(elem)) return;
+    var txt = (elem.textContent || "").trim();
     if (!/^[0-9][0-9,.]*$/.test(txt)) return;
-    var num = parseFloat(txt.replace(/,/g, ''));
+    var num = parseFloat(txt.replace(/,/g, ""));
     if (!isFinite(num)) return;
-    var dec = (txt.split('.')[1] || '').length;
-    fgNumericText(el, num, dec, '');
+    var dec = (txt.split(".")[1] || "").length;
+    var inst = new NumericText(elem);
+    numericMap.set(elem, inst);
+    inst.seed(formatNumber(num, dec));
   }
-
-  function fgNumericText(node, target, decimals, suffix) {
-    if (!node) return;
-    var newText = formatNum(target, decimals) + (suffix || '');
-    var prevText = node._fgTargetText;
-    if (prevText === undefined) prevText = node.dataset.fgText || '';
-    node._fgTargetText = newText;
-
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
-      node.textContent = newText;
-      node.dataset.fgText = newText;
-      return;
-    }
-
-    var isDigit = function (c) { return c >= '0' && c <= '9'; };
-    var sameLen = prevText.length === newText.length;
-    var frag = document.createDocumentFragment();
-    var changed = 0;
-    var lastDelay = 0;
-
-    for (var i = 0; i < newText.length; i++) {
-      var nc = newText.charAt(i);
-      if (!isDigit(nc)) {
-        frag.appendChild(document.createTextNode(nc));
-        continue;
-      }
-      var oc = '0';
-      if (sameLen) {
-        var pc = prevText.charAt(i);
-        oc = isDigit(pc) ? pc : '0';
-      }
-      if (oc === nc) {
-        frag.appendChild(document.createTextNode(nc));
-        continue;
-      }
-      var delay = changed * 16;
-      changed++;
-      lastDelay = delay;
-
-      var digit = el('span', 'fg-num-digit');
-      var ghost = el('span', 'fg-num-ghost', nc);
-      ghost.setAttribute('aria-hidden', 'true');
-      var clip = el('span', 'fg-num-clip');
-      var oldD = el('span', 'fg-num-old', oc);
-      oldD.setAttribute('aria-hidden', 'true');
-      oldD.style.animationDelay = delay + 'ms';
-      var newD = el('span', 'fg-num-new', nc);
-      newD.setAttribute('aria-hidden', 'true');
-      newD.style.animationDelay = delay + 'ms';
-      clip.appendChild(oldD);
-      clip.appendChild(newD);
-      digit.appendChild(ghost);
-      digit.appendChild(clip);
-      frag.appendChild(digit);
-    }
-
-    clearTimeout(node._fgTimer);
-    var gen = (node._fgGen || 0) + 1;
-    node._fgGen = gen;
-    node.setAttribute('aria-label', newText);
-    node.textContent = '';
-    node.appendChild(frag);
-
-    if (!changed) {
-      node.textContent = newText;
-      node.dataset.fgText = newText;
-      return;
-    }
-
-    node._fgTimer = setTimeout(function () {
-      if (node._fgGen !== gen) return;
-      node.textContent = newText;
-      node.dataset.fgText = newText;
-    }, lastDelay + 160);
-  }
-
   function installNumericText() {
     var original = window.anCountTo;
-    if (typeof original === 'function' && !original._fgWrapped) {
+    if (typeof original === "function" && !original._fgWrapped) {
       var wrapped = function (elem, target, duration, decimals, suffix) {
-        if (elem && elem.classList && elem.classList.contains('fg-num')) {
-          fgNumericText(elem, target, decimals, suffix);
+        if (elem && elem.classList && elem.classList.contains("fg-num")) {
+          rollNumber(elem, target, decimals, suffix);
           return;
         }
         return original(elem, target, duration, decimals, suffix);
@@ -129,8 +248,16 @@
       wrapped._fgWrapped = true;
       window.anCountTo = wrapped;
     }
-    var nodes = document.querySelectorAll('.fg-num');
-    for (var i = 0; i < nodes.length; i++) seedNumber(nodes[i]);
+    var nodes = ["ov-earned", "mt-val"];
+    for (var i = 0; i < nodes.length; i++) seedNumber(document.getElementById(nodes[i]));
+    if (!installNumericText._bound) {
+      installNumericText._bound = true;
+      var relayout = function () {
+        numericInstances.forEach(function (inst) { inst.relayout(); });
+      };
+      window.addEventListener("resize", relayout);
+      setTimeout(relayout, 150);
+    }
   }
 
   function dashboard() {
@@ -147,8 +274,28 @@
       end.disabled = true;
       post('/api/auth/logout').then(function () { location.href = '/'; });
     });
+
+    var right = el('div', 'dm-bar-r');
+    var slowLabel = el('label', 'dm-slow');
+    var slow = document.createElement('input');
+    slow.type = 'checkbox';
+    slow.id = 'dm-slow';
+    slowLabel.appendChild(slow);
+    slowLabel.appendChild(document.createTextNode(' ' + tr('Slow motion (8×)')));
+    slowLabel.title = tr('Slow motion (8×), to inspect the roll');
+    slow.addEventListener('change', function () {
+      numericSpeed = slow.checked ? 8 : 1;
+      if (slow.checked) {
+        var earn = document.getElementById('ov-earned');
+        var inst = earn && numericMap.get(earn);
+        if (inst && inst.text) inst.seed(inst.text);
+      }
+    });
+    right.appendChild(slowLabel);
+    right.appendChild(end);
+
     bar.appendChild(left);
-    bar.appendChild(end);
+    bar.appendChild(right);
     main.insertBefore(bar, main.firstChild);
 
     fetch('/api/demo/session', { credentials: 'include', cache: 'no-store' })

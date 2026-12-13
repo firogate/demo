@@ -28,4 +28,4 @@ export const THUMBNAILS = {
   "vinyl": "/static/images/themes/vinyl.jpg?v=3a4914e8",
   "zen": "/static/images/themes/zen.jpg?v=a5b137cb"
 };
-export const APP_VERSION = "0.1.2";
+export const APP_VERSION = "0.1.5";

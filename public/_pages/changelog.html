@@ -61,7 +61,7 @@
     body { font-family: var(--font-sans); }
     code, pre, .mono { font-family: var(--font-mono); }
   </style>
-  <link rel="stylesheet" href="/static/css/main.css?v=b2a0bf7cff">
+  <link rel="stylesheet" href="/static/css/main.css?v=aec7626554">
   <link rel="stylesheet" href="/static/css/i18n.css?v=2806343db7">
   <link rel="stylesheet" href="/static/fonts/gf-faces.css?v=478333b3ba">
   <style>
@@ -91,8 +91,8 @@
   <script src="/static/js/currency.js?v=e55697a2f9"></script>
   <script src="/static/js/sse.js?v=351a5d3905"></script>
   
-  <link rel="stylesheet" href="/static/css/solid.css?v=cbd8427c50">
-<link rel="stylesheet" href="/static/css/demo.css?v=e5d77d0637"><script src="/static/js/demo.js?v=17e534bf32" defer></script></head>
+  <link rel="stylesheet" href="/static/css/solid.css?v=600bf36bc8">
+<link rel="stylesheet" href="/static/css/demo.css?v=244e68eb56"><script src="/static/js/demo.js?v=d50a609342" defer></script></head>
 <body class="">
   
   <div id="site-bg" aria-hidden="true"></div>
@@ -141,9 +141,127 @@ code { font-family: var(--font-mono); font-size: .82em; background: var(--bg2); 
 
     <div class="cl-versions">
       <span class="cl-badge">API <b>v1.2</b></span>
-      <span class="cl-badge">App <b>0.1.2</b></span>
+      <span class="cl-badge">App <b>0.1.5</b></span>
     </div>
 
+    
+    <div class="cl-release">
+      <div class="cl-release-head">
+        <h2>0.1.5</h2>
+        <span class="cl-release-date">2026-12</span>
+        
+        <span class="cl-badge">App 0.1.5</span>
+      </div>
+      
+
+      
+        
+        <div class="cl-track">
+          <div class="cl-track-label">API</div>
+          
+            
+            <div class="cl-group">
+              <div class="cl-group-label">Added</div>
+              <ul>
+                
+                <li>Webhook test endpoint: <code>POST /api/webhooks/test</code>. Using your API key, it sends one signed <code>webhook.test</code> event to the webhook URL saved in FiroGate, so you can check delivery and signatures without waiting for a real payment.</li>
+                
+                <li>Dashboard search now matches receiving addresses and amounts, not just payment ID, TxID, order and email. Short fragments of an ID or address work too.</li>
+                
+              </ul>
+            </div>
+            
+          
+            
+            <div class="cl-group">
+              <div class="cl-group-label">Changed</div>
+              <ul>
+                
+                <li>Event and test webhooks share the same delivery code, so both validate the destination URL and sign the raw body the same way.</li>
+                
+                <li>CMC price parsing tolerates both object and list response shapes and finds FIRO by symbol.</li>
+                
+              </ul>
+            </div>
+            
+          
+            
+            <div class="cl-group">
+              <div class="cl-group-label">Fixed</div>
+              <ul>
+                
+                <li>Live USD prices no longer disappear when the CMC v3 response format changes.</li>
+                
+              </ul>
+            </div>
+            
+          
+        </div>
+        
+      
+        
+        <div class="cl-track">
+          <div class="cl-track-label">App</div>
+          
+            
+            <div class="cl-group">
+              <div class="cl-group-label">Added</div>
+              <ul>
+                
+                <li>Webhook page: a Test button that sends a sample event, plus a link to the webhook docs.</li>
+                
+                <li>Payments search box and an upgraded search modal: find payments by ID, TxID, address, order, email or amount, and open the payment directly.</li>
+                
+                <li>Revoked API keys now live in their own modal with a count, separate from active keys.</li>
+                
+                <li>Checkout theme preview runs inside the dashboard, with colour suggestions and a readability warning while editing.</li>
+                
+                <li>QR code is behind a button in every checkout theme, so all 25 styles stay clean.</li>
+                
+                <li>Section title bands across the dashboard.</li>
+                
+                <li>Fresh checkout theme thumbnails.</li>
+                
+              </ul>
+            </div>
+            
+          
+            
+            <div class="cl-group">
+              <div class="cl-group-label">Changed</div>
+              <ul>
+                
+                <li>Clearer Payment methods page: a short description for each method, a visible on/off state, and details shown as a small table.</li>
+                
+                <li>Tighter sidebar and simpler About page; the theme toggle is now a plain icon.</li>
+                
+                <li>Simpler sign-in and registration screens, with duplicate branding and unused links removed.</li>
+                
+                <li>Landing page uses the updated checkout screenshots.</li>
+                
+                <li>Filled in missing translations and removed unused strings for Arabic, German, Russian and Chinese.</li>
+                
+              </ul>
+            </div>
+            
+          
+            
+            <div class="cl-group">
+              <div class="cl-group-label">Fixed</div>
+              <ul>
+                
+                <li>Telegram: the connection badge no longer resets to &quot;Loading…&quot;, the notification label toggles the switch, and reopening a used connect link replies &quot;already connected&quot;.</li>
+                
+                <li>Theme thumbnails get a cache-busting version, so new images show immediately.</li>
+                
+              </ul>
+            </div>
+            
+          
+        </div>
+        
+      
+    </div>
     
     <div class="cl-release">
       <div class="cl-release-head">
@@ -824,11 +942,7 @@ code { font-family: var(--font-mono); font-size: .82em; background: var(--bg2); 
               <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
             </svg>
           </a>
-          <a href="https://gitlab.com/firoorg" class="footer-icon-link" target="_blank" rel="noopener noreferrer" aria-label="FiroOrg on GitLab">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M23.955 13.587l-1.342-4.135-2.664-8.189a.455.455 0 0 0-.867 0L16.418 9.45H7.582L4.918 1.263a.455.455 0 0 0-.867 0L1.386 9.452.044 13.587a.924.924 0 0 0 .331 1.023L12 23.054l11.625-8.443a.92.92 0 0 0 .33-1.024"/>
-            </svg>
-          </a>
+        
           <a href="https://stackwallet.com" class="footer-icon-link" target="_blank" rel="noopener noreferrer" aria-label="Stack Wallet" title="Stack Wallet">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M12 2L2 7l10 5 10-5-10-5z"/>
