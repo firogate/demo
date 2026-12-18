@@ -334,19 +334,19 @@ html body .sc-unit { font-family: var(--font-d); font-size: 1.15rem; font-weight
 
 .mx-list { display: flex; flex-direction: column; min-width: 0; }
 .mx {
-  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 0;
-  border: 0; border-top: 1px solid var(--bw); border-radius: 0; background: none; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 10px 0;
+  border: 0; border-top: 1px dashed var(--bw2); border-radius: 0; background: none; cursor: pointer;
   font-family: inherit; text-align: start; text-decoration: none; color: inherit;
 }
 .mx-list > .mx:first-child { border-top: 0; }
-.mx-k { flex: 1; min-width: 0; font-size: .95rem; font-weight: 500; color: var(--t2); transition: color .15s; }
+.mx-k { flex: 1; min-width: 0; font-size: .84rem; font-weight: 700; color: var(--t2); transition: color .15s; font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .03em; }
 .mx-v { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
 html body .mx-v b, html body .mx-v .sc-val {
-  font-family: var(--font-d); font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.2;
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2;
   color: var(--t1); font-variant-numeric: tabular-nums;
 }
-.mx-v small { font-size: .8rem; font-weight: 500; color: var(--t3); }
-html body .mx .an-delta { margin: 0; font-size: .82rem; }
+.mx-v small { font-size: .76rem; font-weight: 700; color: var(--t3); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+html body .mx .an-delta { margin: 0; font-size: .76rem; font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 800; }
 .mx-go { width: 16px; height: 16px; flex-shrink: 0; color: var(--t4); transition: transform .15s, color .15s; }
 .mx:hover .mx-k, .ov-figure:hover .ov-figure-k { color: var(--t1); }
 .mx:hover .mx-go, .ov-figure:hover .mx-go, .pl-row:hover .mx-go, .dtab-r:hover .mx-go { color: var(--t1); transform: translateX(3px); }
@@ -620,58 +620,63 @@ html[data-theme="light"] body .mb.active svg, html[data-theme="light"] body .mb.
   html body .card, html body .card.cd { padding: 16px; border-radius: 14px; }
 }
 
-html body .charts-2col { gap: 14px; margin-bottom: 14px; }
-html body .card[data-testid$="-chart"] { padding: 0 !important; }
-.an-card-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 22px 22px 16px; }
-html body .an-card-head h3 { margin: 0 0 6px; }
-.an-big { font-size: 1.7rem; line-height: 1.15; color: var(--t1); }
-.an-sub { font-size: .82rem; color: var(--t3); margin-top: 2px; }
-html body .an-seg { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg3) !important; }
-html body .fg-rb { height: 28px; padding: 0 11px; border-radius: 8px; font-size: .78rem; font-weight: 600; color: var(--t3); }
-html body .fg-rb:hover { color: var(--t1); }
-html body .fg-rb.active { background: var(--bg5); color: var(--t1); }
-html[data-theme="light"] body .fg-rb.active { background: #fff; }
-html body .ck-grid-lbl, html body .ck-grid-lbl-x { font-family: var(--font); fill: var(--t4); }
-html body .ck-area-tip { border: 0; background: var(--t1); color: var(--bg0); border-radius: 8px; }
-html body .ck-area-tip b { color: var(--bg0); font-family: var(--font); }
-html body .ck-area-tip span { color: var(--bg0); opacity: .7; }
-html body .hm-cell { border-radius: 4px; background: var(--bg3); }
-html body .hm-cell::after { border: 0; background: var(--t1); color: var(--bg0); border-radius: 8px; }
-html body .hm-legend { font-size: .76rem; color: var(--t3); }
+html body .charts-2col { gap: 16px; margin-bottom: 16px; }
+html body .card[data-testid$="-chart"] { padding: 0 !important; border: 2px solid var(--bw2) !important; border-radius: 0 !important; background: var(--bg2); box-shadow: 4px 4px 0 rgba(0,0,0,.08); }
+.an-card-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 20px 20px 14px; }
+html body .an-card-head h3 { margin: 0 0 8px; }
+.an-big { font-size: 1.7rem; line-height: 1.1; color: var(--t1); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 800; letter-spacing: -.01em; }
+.an-sub { font-size: .76rem; color: var(--t3); margin-top: 4px; font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; line-height: 1.5; }
+html body .an-seg { display: flex; gap: 4px; padding: 3px; border-radius: 0; background: var(--bg3) !important; border: 2px solid var(--t1); box-shadow: 2px 2px 0 rgba(0,0,0,.1); }
+html body .fg-rb { height: 30px; padding: 0 12px; border-radius: 0; font-size: .72rem; font-weight: 800; color: var(--t2); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .04em; border: 1px solid transparent; }
+html body .fg-rb:hover { color: var(--t1); background: var(--bg4); }
+html body .fg-rb.active { background: #e5b84c; color: #171717; border-color: var(--t1); }
+html[data-theme="light"] body .fg-rb.active { background: #e5b84c; color: #171717; }
+html body .ck-grid-lbl, html body .ck-grid-lbl-x { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; fill: var(--t4); font-size: 10px; }
+html body .ck-area-tip { border: 2px solid var(--t1); background: var(--bg2); color: var(--t1); border-radius: 0; box-shadow: 3px 3px 0 rgba(0,0,0,.12); }
+html body .ck-area-tip b { color: var(--t1); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+html body .ck-area-tip span { color: var(--t3); opacity: 1; }
+html body .hm-cell { border-radius: 0; background: var(--bg3); outline: 1px solid rgba(0,0,0,.06); }
+html body .hm-cell::after { border: 2px solid var(--t1); background: var(--bg2); color: var(--t1); border-radius: 0; box-shadow: 2px 2px 0 rgba(0,0,0,.12); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+html body .hm-legend { font-size: .7rem; color: var(--t3); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .03em; }
+html body .hm-legend i { border-radius: 0 !important; }
 html body .hm-legend i:first-of-type { background: var(--bg3) !important; }
-html body .an-donut-total { font-family: var(--font-d); font-size: 1.6rem; font-weight: 600; }
-html body .an-donut-cap { font-size: .74rem; letter-spacing: 0; text-transform: none; color: var(--t3); }
-html body .an-leg-row { font-size: .9rem; padding: 4px 0; }
-html body .an-leg-name { color: var(--t1); }
-html body .an-leg-val { font-family: var(--font); font-weight: 600; font-size: .9rem; }
-html body .an-leg-pct { font-family: var(--font); font-size: .8rem; }
-html body .an-leg-dot { border-radius: 50%; width: 8px; height: 8px; }
+html body .an-donut-total { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: 1.7rem; font-weight: 800; }
+html body .an-donut-cap { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--t3); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 700; }
+html body .an-leg-row { font-size: .84rem; padding: 8px 0; border-bottom: 1px dashed var(--bw2); }
+html body .an-leg-row:last-child { border-bottom: 0; }
+html body .an-leg-name { color: var(--t1); font-weight: 600; }
+html body .an-leg-val { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 800; font-size: .88rem; }
+html body .an-leg-pct { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: .76rem; color: var(--t3); }
+html body .an-leg-dot { border-radius: 0; width: 10px; height: 10px; box-shadow: 1px 1px 0 rgba(0,0,0,.15); }
 
-html body .nh-mini { border: 0; background: var(--bg2); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; }
-html body .nh-mini-label { font-size: .86rem; color: var(--t1); }
-html body .nh-mini-val { font-family: var(--font); font-size: .82rem; }
+html body .nh-mini { border: 2px solid var(--bw2); background: var(--bg2); border-radius: 0; padding: 12px 16px; margin-bottom: 14px; box-shadow: 3px 3px 0 rgba(0,0,0,.06); }
+html body .nh-mini-dot { border-radius: 0 !important; }
+html body .nh-mini-label { font-size: .8rem; color: var(--t1); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+html body .nh-mini-val { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: .78rem; color: var(--t2); }
 html body .op-nh-grid { gap: 10px; margin-bottom: 14px; }
-html body .op-nh-stat { border: 0; background: var(--bg3); border-radius: 12px; padding: 14px 16px; }
-html body .op-nh-k { font-size: .78rem; letter-spacing: 0; text-transform: none; color: var(--t3); }
-html body .op-nh-v { font-family: var(--font-d); font-size: 1.25rem; font-weight: 600; margin-top: 4px; color: var(--t1); }
-html body .op-nh-v .u { font-size: .78rem; }
-html body .op-nh-live { font-size: .9rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--t1); }
-html body .op-nh-chain { font-size: .74rem; letter-spacing: 0; text-transform: none; border: 0 !important; border-radius: 6px; padding: 3px 8px; }
-html body .op-nh-refresh, html body .op-wh-retry { border: 0; background: var(--bg4); color: var(--t1); border-radius: 9px; }
-html body .op-nh-refresh { width: 32px; height: 32px; }
-html body .op-nh-refresh:hover, html body .op-wh-retry:hover { background: var(--bg5); }
-html body .op-wh-retry { height: 34px; padding: 0 13px; font-size: .84rem; font-family: inherit; }
-html body .op-syncrow { font-size: .8rem; }
-html body .op-syncbar { border: 0; background: var(--bg3); height: 6px; }
-html body .op-syncfill { background: var(--brand); }
-html body .op-wh-url { font-size: .82rem; }
-html body .op-wh-pill { font-size: .78rem; font-weight: 600; letter-spacing: 0; text-transform: capitalize; border: 0 !important; background: none !important; padding: 0; }
+html body .op-nh-stat { border: 2px solid var(--bw2); background: var(--bg3); border-radius: 0; padding: 12px 14px; box-shadow: 2px 2px 0 rgba(0,0,0,.06); }
+html body .op-nh-k { font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--t3); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 800; }
+html body .op-nh-v { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: 1.1rem; font-weight: 800; margin-top: 4px; color: var(--t1); overflow-wrap: anywhere; }
+html body .op-nh-v .u { font-size: .72rem; color: var(--t3); }
+html body .op-nh-live { font-size: .82rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--t1); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+html body .op-nh-chain { font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--bw2) !important; border-radius: 0; padding: 3px 8px; background: var(--bg3); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 800; }
+html body .op-nh-refresh, html body .op-wh-retry { border: 2px solid var(--bw2); background: var(--bg3); color: var(--t1); border-radius: 0; box-shadow: 2px 2px 0 rgba(0,0,0,.08); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+html body .op-nh-refresh { width: 34px; height: 34px; }
+html body .op-nh-refresh:hover, html body .op-wh-retry:hover { background: var(--bg4); border-color: var(--t2); }
+html body .op-nh-refresh:active, html body .op-wh-retry:active { transform: translate(2px,2px); box-shadow: 0 0 0 rgba(0,0,0,.08); }
+html body .op-wh-retry { height: 34px; padding: 0 12px; font-size: .72rem; }
+html body .op-syncrow { font-size: .74rem; font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .03em; color: var(--t3); }
+html body .op-syncbar { border: 2px solid var(--bw2); background: var(--bg3); height: 12px; border-radius: 0; box-shadow: inset 2px 2px 0 rgba(0,0,0,.06); }
+html body .op-syncfill { background: var(--brand); border-radius: 0; }
+html body .op-wh-url { font-size: .76rem; font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+html body .op-wh-pill { font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border: 0 !important; background: none !important; padding: 0; font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
 html body .op-wh-pill.good { color: var(--g); }
 html body .op-wh-pill.bad { color: var(--red); }
 html body .op-wh-bar.ok { background: var(--brand); }
 html body .op-wh-bar.fail { background: var(--red); }
-html body .op-wh-last { font-family: var(--font); font-size: .82rem; }
-html body .op-wh-lbls { font-size: .7rem; }
+html body .op-wh-last { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: .76rem; color: var(--t3); }
+html body .op-wh-lbls { font-size: .66rem; font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+html body .op-wh-attempts .op-wh-bar { border-radius: 0; }
 html body .diag-check, html body .diag-radio-opt { border: 0; background: var(--bg3); border-radius: 12px; padding: 12px 14px; }
 html body .diag-check-label { font-size: .88rem; color: var(--t1); }
 html body .diag-check-val { font-family: var(--font); font-size: .82rem; }
