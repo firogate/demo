@@ -3720,7 +3720,11 @@ function _v2InitTheme(layout) {
   sec.querySelectorAll('.v2-merchant-initial').forEach(function(el){ el.textContent = (merch[0]||'S').toUpperCase(); });
   sec.querySelectorAll('.v2-order').forEach(function(el){ el.textContent = orderId; });
   sec.querySelectorAll('.v2-amount').forEach(function(el){ el.classList.remove('skel-shimmer'); el.textContent = amount; });
-  sec.querySelectorAll('.addr-txt').forEach(function(el){ el.textContent = addr; });
+  sec.querySelectorAll('.addr-txt').forEach(function(el){
+    var btn = el.querySelector('[data-copy],button.cp');
+    if (btn) { Array.from(el.childNodes).forEach(function(n){ if(n!==btn) el.removeChild(n); }); el.insertBefore(document.createTextNode(addr), btn); }
+    else { el.textContent = addr; }
+  });
   var _now = new Date();
   sec.querySelectorAll('.v2-date').forEach(function(el){
     var isReceipt = !!el.closest('#th-rcpt');
@@ -3838,7 +3842,11 @@ window._updateAltLayout = function(d) {
   if (!sec) return;
 
   var addr = d.address || d.receiving_address || '—';
-  sec.querySelectorAll('.addr-txt').forEach(function(el){ el.textContent = addr; });
+  sec.querySelectorAll('.addr-txt').forEach(function(el){
+    var btn = el.querySelector('[data-copy],button.cp');
+    if (btn) { Array.from(el.childNodes).forEach(function(n){ if(n!==btn) el.removeChild(n); }); el.insertBefore(document.createTextNode(addr), btn); }
+    else { el.textContent = addr; }
+  });
   sec.querySelectorAll('.v2-amount').forEach(function(el){ el.classList.remove('skel-shimmer'); el.textContent = fmtFiro(d.amount_firo); });
   sec.querySelectorAll('.v2-status').forEach(function(el){
     var s = d.status || 'pending';

@@ -262,13 +262,24 @@ html body .btn-gh:hover { background: var(--bg3); color: var(--t1); border-color
 html body .btn-g { background: #43B77A; color: #072012; border-color: #1E6A45; }
 html[data-theme="light"] body .btn-g { color: #072012; }
 html body .btn-danger, html body .btn-r, html body .btn[style*="var(--red)"] {
-  background: rgba(var(--danger-rgb),.14) !important; color: #FF8A96 !important; border-color: rgba(211,59,76,.55) !important;
-}
-html[data-theme="light"] body .btn-danger, html[data-theme="light"] body .btn-r, html[data-theme="light"] body .btn[style*="var(--red)"] {
-  color: #B42334 !important;
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -2px 0 rgba(0,0,0,.15) !important;
+  font-weight: 600;
+  min-width: 100px;
+  min-height: 38px;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
 }
 html body .btn-danger:hover, html body .btn-r:hover, html body .btn[style*="var(--red)"]:hover {
-  background: rgba(var(--danger-rgb),.22) !important;
+  background: linear-gradient(180deg, #fb7185, #e11d48) !important;
+  color: #fff !important;
+}
+html body .btn-danger:active, html body .btn-r:active, html body .btn[style*="var(--red)"]:active {
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.25), inset 0 -1px 0 rgba(0,0,0,.1) !important;
+  transform: none;
 }
 html body .btn:disabled, html body .btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
 
@@ -1029,7 +1040,7 @@ html body .finput:hover:not(:focus), html body .fselect:hover:not(:focus),
 html body .finput:focus, html body .fselect:focus { background-color: var(--bg2); }
 html body .modal .finput, html body .fg-modal-box .finput, html body #pl-modal .finput, html body #ob-box .finput,
 html body .modal .fselect, html body .fg-modal-box .fselect, html body #pl-modal .fselect { background-color: var(--bg3) !important; }
-html body #t-api .card { border: 2px solid var(--bw2); border-radius: 0; box-shadow: 4px 4px 0 rgba(0,0,0,.08); }
+html body #t-api .card { border: 1px solid var(--bw); border-radius: 0; box-shadow: 3px 3px 0 rgba(0,0,0,.06); }
 html body #t-api .btn { border-radius: 0 !important; font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 800; letter-spacing: .03em; }
 html body #t-api .btn-y, html body #t-api .btn-o { border: 2px solid var(--t1) !important; box-shadow: 2px 2px 0 rgba(0,0,0,.12); }
 html body #t-api .btn:active { transform: translate(2px,2px); box-shadow: 0 0 0 rgba(0,0,0,.12); }
