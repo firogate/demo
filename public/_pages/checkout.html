@@ -2020,10 +2020,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
           </div>
           <div class="st-addr" data-testid="st-addr" style="cursor:default">
             <span class="st-addr-text mono" id="pay-addr-text">—</span>
-            <button class="fg-copy-btn" id="addr-copy-btn" onclick="copyAddrMorph()" aria-label="Copy address">
-              <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-              <svg class="ic-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            </button>
+            <button class="fg-copy-btn" id="addr-copy-btn" onclick="copyAddrMorph()" aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
           </div>
           <div style="font-size:.72rem;color:var(--t1);text-align:center">
             <span id="txt-exact-warn">Send the exact amount. Different amounts may not be detected.</span>
@@ -2140,7 +2137,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <hr class="sep">
   <div class="c" style="font-size:10px;letter-spacing:1px">SEND EXACTLY TO</div>
-  <div class="addr c"><span class="addr-txt">—</span><button class="cp" data-copy>COPY</button></div>
+  <div class="addr c"><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="qrbox"><svg class="qr" viewBox="0 0 25 25" data-dark="#232323" data-light="#ffffff"></svg></div>
   <div class="c" style="font-size:10px">expires in <b class="timer">—</b></div>
   <div class="barcode"></div>
@@ -2161,7 +2158,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
       <span class="pill"><i></i>Watching mempool</span>
       <span class="pill">⏱ <b class="timer">—</b></span>
     </div>
-    <div class="addrg"><span class="addr-txt" style="flex:1">—</span><button class="cp" data-copy><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button></div>
+    <div class="addrg"><span class="addr-txt" style="flex:1">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#111111" data-light="#ffffff"></svg></div>
     <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
     <button class="cxbtn" data-cancel>Cancel payment</button>
@@ -2177,8 +2174,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
       <div class="cell"><div class="k"></div><div class="v v2-fiat skel-shimmer">—</div></div>
       <div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
     </div>
-    <div class="addrb"><span class="lbl">SEND TO</span><span class="addr-txt">—</span></div>
-    <button class="cp" data-copy>COPY ADDRESS</button>
+    <div class="addrb"><span class="lbl">SEND TO</span><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#111111" data-light="#ffffff"></svg></div>
     <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
     <button class="cxbtn" data-cancel>Cancel.</button>
@@ -2193,8 +2189,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="inv">Invoice № <span class="v2-order">—</span></div>
   <div class="amt"><span class="v2-amount skel-shimmer">—</span> <span>FIRO</span></div>
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
-  <div class="addr addr-txt">—</div>
-  <button class="cp" data-copy>Copy Address</button>
+  <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#e9d9ae" data-light="#131110"></svg></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <button class="cxbtn" data-cancel>Cancel Order</button>
@@ -2209,7 +2204,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
     <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
     <div class="timerpill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span class="timer">—</span> left</div>
   </div>
-  <div class="addr"><span class="addr-txt" style="flex:1">—</span><button class="cp" data-copy><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button></div>
+  <div class="addr"><span class="addr-txt" style="flex:1">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#3c2a21" data-light="#ffffff"></svg></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <button class="cxbtn" data-cancel>Cancel order</button>
@@ -2225,8 +2220,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="cols">
     <div class="story">
       <span>Send exactly</span> <b><span class="v2-amount skel-shimmer">—</span> FIRO</b> <span>to this address:</span>
-      <span class="mono addr-txt">—</span>
-      <button class="cp" data-copy>COPY</button>
+      <span class="mono addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></span>
     </div>
     <div class="adbox">
       <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#1c1a17" data-light="#ffffff"></svg></div>
@@ -2251,7 +2245,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
       <div class="tm">EXPIRES IN <span class="timer">—</span></div>
     </div>
   </div>
-  <div class="addr"><span class="addr-txt" style="flex:1">—</span><button class="cp" data-copy>COPY</button></div>
+  <div class="addr"><span class="addr-txt" style="flex:1">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <button class="cxbtn" data-cancel>Cancel payment</button>
 <div class="done"><svg class="dcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><path d="M40 62l14 14 28-32"/></svg><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2265,8 +2259,8 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="gridd">
     <dl>
       <dt>Expires</dt><dd class="timer">—</dd>
-      <dt>Address</dt><dd class="mono addr-txt">—</dd>
-      <dt></dt><dd><button class="cp" data-copy data-i18n="Copy address">Copy address</button></dd>
+      <dt>Address</dt><dd class="mono addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></dd>
+      <dt></dt><dd></dd>
     </dl>
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#111111" data-light="#ffffff"></svg></div>
   </div>
@@ -2285,8 +2279,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="qrrow">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#1b1f3a" data-light="#ffffff"></svg></div>
     <div>
-      <div class="addr addr-txt">—</div>
-      <button class="cp" data-copy>COPY ADDR</button>
+      <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
     </div>
   </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
@@ -2306,8 +2299,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
       <div><div class="k">Amount</div><div class="v v2-amount skel-shimmer">—</div><div class="v2-fiat skel-shimmer" style="font-size:9px;font-weight:600;color:#7181a3;margin-top:2px">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div></div>
       <div><div class="k">Order</div><div class="v v2-order">—</div></div>
     </div>
-    <div class="addr">SEND TO: <span class="addr-txt">—</span></div>
-    <button class="cp" data-copy data-i18n="Copy address">Copy address</button>
+    <div class="addr">SEND TO: <span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   </div>
   <div class="stub">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#182236" data-light="#ffffff"></svg></div>
@@ -2327,8 +2319,8 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   </div>
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#3f3a32" data-light="#faf7f1"></svg></div>
-  <div class="addr-txt">—</div>
-  <button class="cp" data-copy>Copy Address</button><br>
+  <div class="addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
+  <br>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <button class="cxbtn" data-cancel>Cancel order</button>
   <div class="tm">TIME LEFT <b class="timer">—</b></div>
@@ -2343,7 +2335,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#0b0e1a" data-light="#ffffff"></svg></div>
-    <div class="addr"><span class="addr-txt">—</span><br><button class="cp" data-copy><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='9' width='11' height='11' rx='2'/><path d='M5 15V5a2 2 0 012-2h10'/></svg> Copy</button></div>
+    <div class="addr"><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   </div>
   <div class="tm">Expires in <b class="timer">—</b></div>
   <button class="cxbtn" data-cancel>Cancel payment</button>
@@ -2362,7 +2354,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#123a6b" data-light="#ffffff"></svg></div>
-    <div class="addr"><span class="lbl">SEND TO:</span><span class="addr-txt">—</span><br><button class="cp" data-copy>COPY</button></div>
+    <div class="addr"><span class="lbl">SEND TO:</span><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   </div>
   <div class="dim">TIME LEFT: <b class="timer" style="color:#dfeaf7">&nbsp;—</b></div>
   <button class="cxbtn" data-cancel>Cancel order</button>
@@ -2379,8 +2371,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#3c4d35" data-light="#ffffff"></svg></div>
-  <div class="addr addr-txt">—</div>
-  <button class="cp" data-copy>Copy Address</button>
+  <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <button class="cxbtn" data-cancel>cancel order</button>
   <div class="tm">EXPIRES IN <b class="timer">—</b></div>
   <div class="done"><svg class="dcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><path d="M40 62l14 14 28-32"/></svg><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2395,7 +2386,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#1f1f1f" data-light="#ffffff"></svg></div>
-    <div class="addr"><span class="addr-txt">—</span><br><button class="cp" data-copy>Copy</button></div>
+    <div class="addr"><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   </div>
   <div class="hdr" style="border-top:1px solid #c9c7c0;border-bottom:none;padding:9px 0 0;margin:0 0 14px"><span>expires</span><span class="timer">—</span></div>
   <button class="cxbtn" data-cancel>Cancel order</button>
@@ -2412,7 +2403,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#101322" data-light="#ffffff"></svg></div>
-    <div class="addr"><span class="addr-txt">—</span><br><button class="cp" data-copy data-i18n="Copy address">Copy address</button></div>
+    <div class="addr"><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   </div>
   <div class="meta"><span>≈ <b class="v2-fiat skel-shimmer">—</b></span><span>expires <b class="timer">—</b></span></div>
   <div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
@@ -2429,8 +2420,8 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#101012" data-light="#f2e6b8"></svg></div>
-  <div class="addr addr-txt">—</div>
-  <button class="cp" data-copy>Copy Address</button><br>
+  <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
+  <br>
   <button class="cxbtn" data-cancel>Cancel order</button>
   <div class="tm">TIME LEFT <b class="timer">—</b></div>
   <div class="done"><svg class="dcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><path d="M40 62l14 14 28-32"/></svg><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2448,7 +2439,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#141414" data-light="#ffffff"></svg></div>
-    <div class="addr"><span class="addr-txt">—</span><br><button class="cp" data-copy>COPY!</button></div>
+    <div class="addr"><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   </div>
   <button class="cxbtn" data-cancel>CANCEL ORDER!</button>
   <div class="done"><div class="pc2"><svg viewBox="0 0 120 120"><path d="M34 62l18 18 34-40"/></svg></div><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2465,7 +2456,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
     <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
     <div class="row">
       <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#7afcff" data-light="#160b2e"></svg></div>
-      <div class="addr"><span class="addr-txt">—</span><br><button class="cp" data-copy>COPY</button></div>
+      <div class="addr"><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
     </div>
     <div class="sub">TIME LEFT <b class="timer" style="color:#7afcff">—</b></div>
     <button class="cxbtn" data-cancel>Cancel order</button>
@@ -2498,8 +2489,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#2a2320" data-light="#ffffff"></svg></div>
-  <div class="addr addr-txt">—</div>
-  <button class="cp" data-copy data-i18n="Copy address">Copy address</button>
+  <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="tm">expires in <b class="timer">—</b></div>
   <button class="cxbtn" data-cancel>Cancel order</button>
   <div class="done"><div class="scene">
@@ -2527,8 +2517,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#5c2340" data-light="#ffffff"></svg></div>
-  <div class="addr addr-txt">—</div>
-  <button class="cp" data-copy data-i18n="Copy address">Copy address</button>
+  <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="tm">expires in <b class="timer">—</b></div>
   <button class="cxbtn" data-cancel>Cancel order</button>
   <div class="done"><div class="pcC"><i><svg viewBox="0 0 120 120"><path d="M36 64l16 16 32-38"/></svg></i></div><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2541,8 +2530,8 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#7a5048" data-light="#ffffff"></svg></div>
-  <div class="addr addr-txt">—</div>
-  <button class="cp" data-copy>Copy Address</button><br>
+  <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
+  <br>
   <button class="cxbtn" data-cancel>Cancel Order</button>
   <div class="tm">EXPIRES IN <b class="timer">—</b></div>
   <div class="done"><svg class="dcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><path d="M40 62l14 14 28-32"/></svg><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2561,8 +2550,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#6b4d8f" data-light="#ffffff"></svg></div>
-  <div class="addr addr-txt">—</div>
-  <button class="cp" data-copy data-i18n="Copy address">Copy address</button>
+  <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="tm">expires in <b class="timer">—</b></div>
   <button class="cxbtn" data-cancel>Cancel order</button>
   <div class="done"><div class="dstars"><i class="dstar"></i><i class="dstar"></i><i class="dstar"></i><i class="dstar"></i></div><svg class="dcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><path d="M40 62l14 14 28-32"/></svg><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2576,7 +2564,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#141414" data-light="#ffffff"></svg></div>
-    <div class="addr"><span class="addr-txt">—</span><br><button class="cp" data-copy data-i18n="Copy address">Copy address</button></div>
+    <div class="addr"><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   </div>
   <div class="tm">TIME LEFT <b class="timer">—</b></div>
   <button class="cxbtn" data-cancel>Cancel order</button>
@@ -2591,8 +2579,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#243028" data-light="#f3f1e8"></svg></div>
-  <div class="addr addr-txt">—</div>
-  <button class="cp" data-copy>copy address</button>
+  <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="tm">expires in <b class="timer">—</b></div>
   <button class="cxbtn" data-cancel>cancel order</button>
   <div class="done"><svg class="dcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><path d="M40 62l14 14 28-32"/></svg><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2608,7 +2595,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
     <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
     <div class="row">
       <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#17181c" data-light="#ffffff"></svg></div>
-      <div class="addr"><span class="addr-txt">—</span><br><button class="cp" data-copy data-i18n="Copy address">Copy address</button></div>
+      <div class="addr"><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
     </div>
     <div class="tm">TIME LEFT <b class="timer">—</b></div>
     <button class="cxbtn" data-cancel>Cancel order</button>
@@ -2637,8 +2624,7 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#2b2118" data-light="#ffffff"></svg></div>
-  <div class="addr addr-txt">—</div>
-  <button class="cp" data-copy data-i18n="Copy address">Copy address</button>
+  <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="tm">TIME LEFT <b class="timer">—</b></div>
   <button class="cxbtn" data-cancel>Cancel order</button>
   <div class="done"><svg class="dcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><path d="M40 62l14 14 28-32"/></svg><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2959,10 +2945,13 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
     if(!txt) return;
     try{ navigator.clipboard.writeText(txt.textContent.trim()); }catch(e){}
     if(btn){
-      btn.classList.remove('copied'); void btn.offsetWidth; btn.classList.add('copied');
-      setTimeout(function(){ btn.classList.remove('copied'); }, 1600);
+      var copyIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+      var checkIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy-check preview-icon"><path d="m12 15 2 2 4-4"/><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+      btn.innerHTML = checkIcon;
+      btn.classList.add('copied');
+      clearTimeout(btn._copyT);
+      btn._copyT = setTimeout(function(){ btn.innerHTML = copyIcon; btn.classList.remove('copied'); }, 1600);
     }
-    fgShowToast({type:'success', title: (window.T && window.currentLang && window.T[window.currentLang] ? window.T[window.currentLang].copyMsg : null) || 'Address copied'});
   };
 })();
 
@@ -3672,16 +3661,19 @@ function _switchCheckoutLayout(layout) {
 }
 
 document.addEventListener('click', function(e) {
-  var btn = e.target.closest('#v2-themes [data-copy]');
+  var btn = e.target.closest('[data-copy]');
   if (!btn) return;
-  var sec = btn.closest('.theme');
-  var addr = sec ? sec.querySelector('.addr-txt') : null;
+  var sec = btn.closest('.theme, .st-qr-card, .addr, .addrg, .addr-row, .addr-box');
+  var addr = sec ? sec.querySelector('.addr-txt, .st-addr-text, #pay-addr-text') : null;
+  if (!addr) addr = document.getElementById('pay-addr-text');
   var txt = addr ? addr.textContent.trim() : '';
   if (!txt || txt === '—') return;
   try { navigator.clipboard.writeText(txt); } catch(err){}
-  var old = btn.innerHTML;
-  btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l5 5L20 7"/></svg>';
-  setTimeout(function(){ btn.innerHTML = old; }, 1200);
+  var copyIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  var checkIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy-check preview-icon"><path d="m12 15 2 2 4-4"/><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  btn.innerHTML = checkIcon;
+  clearTimeout(btn._copyT);
+  btn._copyT = setTimeout(function(){ btn.innerHTML = copyIcon; }, 1600);
 });
 
 document.addEventListener('click', function(e) {
@@ -4582,18 +4574,16 @@ async function cancelPayment() {
 }
 
 (function fgQrToggles() {
-  var QI = '<svg class="fg-qri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17 20h4v-3"/></svg>';
-  var QC = '<svg class="fg-qrc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var QDOWN = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  var QUP = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up preview-icon" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
   var AFTER = { 'th-rcpt': '.addr', 'th-glass': '.addrg', 'th-play': '.addr', 'th-news': '.story', 'th-cyber': '.rig > .addr', 'th-swiss': '.gridd', 'th-pix': '.qrrow' };
   var n = 0;
-  function label(b, open) {
-    var old = b.querySelector('.fg-qrl');
-    var sp = document.createElement('span');
-    sp.className = 'fg-qrl';
-    sp.textContent = open ? 'Hide QR code' : 'Show QR code';
-    if (old) old.replaceWith(sp); else b.insertBefore(sp, b.querySelector('.fg-qrc'));
+  function setIcon(b, open) {
+    b.innerHTML = open ? QUP : QDOWN;
+    b.setAttribute('aria-label', open ? 'Hide QR code' : 'Show QR code');
+    b.title = open ? 'Hide QR code' : 'Show QR code';
   }
-  function dock(qr, after, cls) {
+  function dock(qr, after, cls, mount) {
     if (!qr || !after || !after.parentNode) return;
     var box = document.createElement('div');
     box.className = 'fg-qr';
@@ -4606,9 +4596,8 @@ async function cancelPayment() {
     p.id = 'fg-qrp-' + (++n);
     p.hidden = true;
     b.setAttribute('aria-controls', p.id);
-    b.innerHTML = QI + QC;
-    label(b, false);
-    after.parentNode.insertBefore(box, after.nextSibling);
+    setIcon(b, false);
+    (mount || after.parentNode).insertBefore(box, (mount ? null : after.nextSibling));
     p.appendChild(qr);
     box.appendChild(b);
     box.appendChild(p);
@@ -4617,7 +4606,7 @@ async function cancelPayment() {
       p.hidden = !open;
       box.classList.toggle('open', open);
       b.setAttribute('aria-expanded', String(open));
-      label(b, open);
+      setIcon(b, open);
       if (open) setTimeout(function () { try { p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }, 80);
     });
   }
@@ -4631,11 +4620,17 @@ async function cancelPayment() {
       var par = qr.parentElement;
       after = (par && par.querySelector('.addr-txt') && !par.querySelector('.flow')) ? par : cp;
     }
-    dock(qr, after, 'cp');
+    var cancel = sec.querySelector('[data-cancel]');
+    if (cancel && cancel.parentNode) dock(qr, after, 'cp', cancel.parentNode);
+    else dock(qr, after, 'cp');
   });
   var stBox = document.getElementById('qr-box');
+  var stCancel = document.querySelector('.cancel-inline');
   var stAddr = document.querySelector('.st-qr-card .st-addr');
-  if (stBox && stAddr) dock(stBox, stAddr, 'btn btn-o btn-sm');
+  if (stBox && stAddr) {
+    if (stCancel) dock(stBox, stAddr, 'btn btn-o btn-sm fg-qr-inline-cancel', stCancel);
+    else dock(stBox, stAddr, 'btn btn-o btn-sm');
+  }
 })();
 
 function updateCancelButton(status) {
@@ -4741,5 +4736,49 @@ if (document.readyState === 'loading') {
     setTimeout(mount, 800);
   })();
   </script>
+<style id="fg-copy-inline-override">
+.cp[data-copy],.cp-btn,.fg-copy-btn,.fg-qrbtn{all:unset;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0 0 0 5px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:inherit!important;line-height:0!important;cursor:pointer!important;vertical-align:middle!important;opacity:.75}
+.cp[data-copy] svg,.cp-btn svg,.fg-copy-btn svg,.fg-qrbtn svg{width:14px!important;height:14px!important;display:block!important;position:static!important;inset:auto!important;margin:0!important}
+.cp[data-copy]:hover,.cp-btn:hover,.fg-copy-btn:hover,.fg-qrbtn:hover{opacity:1}
+.cp[data-copy]:focus-visible,.cp-btn:focus-visible,.fg-copy-btn:focus-visible,.fg-qrbtn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style>
+<script id="fg-copy-dock">
+(function(){
+  var sel = '[data-copy],[onclick*="_layoutCopyAddr"]';
+  function addrLike(el){
+    if(!el) return false;
+    var t = (el.textContent || '').trim();
+    return t.length > 20 && !/^(copy|show|hide|cancel)/i.test(t);
+  }
+  function dock(btn){
+    if(btn.dataset.fgDocked) return;
+    var scope = btn.closest('.theme,.st-qr-card,.co-term,.co-rcpt,.co-glass,.co-brut,.co-lux,.co-play,.co-news,.co-cyber,.co-swiss,.co-pix,.co-pass,.co-zen,.layout') || btn.parentElement;
+    if(!scope) return;
+    var addr = scope.querySelector('.addr-txt,.st-addr-text,#pay-addr-text');
+    var host = addr && addr.parentElement;
+    if(host && !host.contains(btn)) host.insertBefore(btn, addr.nextSibling);
+    else {
+      var prev = btn.previousElementSibling;
+      if(addrLike(prev)){ prev.appendChild(btn); host = prev; }
+      else {
+        var box = scope.querySelector('.addr,.addr-box,.addr-row,.addrg,.st-addr');
+        if(!box || box === btn) return;
+        box.appendChild(btn);
+        host = box;
+      }
+    }
+    btn.dataset.fgDocked = '1';
+    host.style.display = 'flex';
+    host.style.alignItems = 'center';
+    host.style.gap = '5px';
+    host.style.flexWrap = 'wrap';
+  }
+  function place(){ document.querySelectorAll(sel).forEach(dock); }
+  place();
+  if(document.body && window.MutationObserver){
+    new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
+  }
+})();
+</script>
 </body>
 </html>
