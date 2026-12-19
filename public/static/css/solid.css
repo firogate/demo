@@ -1012,6 +1012,10 @@ html body #pl-list { padding: 12px 24px 24px !important; }
 .pl-amt b { font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: 1.05rem; font-weight: 800; color: var(--t1); }
 .pl-url { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .pl-url code { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 0; border: 2px solid var(--bw2); background: var(--bg3); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: .76rem; color: var(--t2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-copy { flex: 0 0 auto; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 2px solid var(--bw2); background: var(--bg2); color: var(--t2); cursor: pointer; box-shadow: 2px 2px 0 rgba(0,0,0,.08); }
+.pl-copy:hover { color: var(--t1); background: var(--bg3); border-color: var(--t1); }
+.pl-copy:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 rgba(0,0,0,.08); }
+.pl-copy .ico { width: 16px; height: 16px; display: block; }
 .pl-foot { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 12px; }
 .pl-meta { font-size: .76rem; color: var(--t3); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
 .pl-sp { flex: 1; }
@@ -1199,6 +1203,34 @@ html body .pdt-bulk:not(.show) { pointer-events: none; visibility: hidden; }
 @media (max-width: 640px) {
   #t-mints .pl-row { flex-wrap: wrap; gap: 6px 12px; }
   #t-mints .pl-row-main { flex-basis: 100%; }
+  /* Payment links (modal/list) */
+  .pl-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .pl-title { font-size: .92rem; line-height: 1.4; overflow-wrap: anywhere; word-break: break-word; }
+  .pl-desc { line-height: 1.55; overflow-wrap: anywhere; }
+  .pl-url { flex-direction: row; align-items: center; gap: 8px; margin-top: 12px; }
+  .pl-url code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; line-height: 1.55; }
+  .pl-copy { align-self: center; }
+  .pl-foot { gap: 10px 10px; margin-top: 14px; }
+  .pl-sp { display: none; }
+  .pl-foot .btn { min-width: 0; }
+  .pl-foot .btn-danger { margin-inline-start: auto; }
+  /* API keys / webhook/payment-link tables: wallet-like key/value rows */
+  #t-api .card { padding: 12px 6px !important; box-sizing: border-box; }
+  #t-api #api-pl-list, #t-api #api-keys-list, #modal-revoked-keys #revoked-keys-list { padding: 4px 0 0 !important; box-sizing: border-box; }
+  #t-api .tw thead, #modal-revoked-keys .tw thead { display: none; }
+  #t-api .tw, #t-api .tw table, #t-api .tw tbody, #t-api .tw tr, #t-api .tw td,
+  #modal-revoked-keys .tw, #modal-revoked-keys .tw table, #modal-revoked-keys .tw tbody, #modal-revoked-keys .tw tr, #modal-revoked-keys .tw td { display: block; width: 100%; box-sizing: border-box; min-width: 0; }
+  #t-api .tw tr, #modal-revoked-keys .tw tr { padding: 12px 20px; border-bottom: 1px dashed var(--bw2); }
+  #t-api .tw tr:last-child, #modal-revoked-keys .tw tr:last-child { border-bottom: 0; }
+  #t-api .tw tbody td, #modal-revoked-keys .tw tbody td { display: flex !important; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 10px 0 !important; border-bottom: 0; text-align: end !important; white-space: normal !important; overflow-wrap: anywhere; word-break: break-word; line-height: 1.5; font-size: .84rem; }
+  #t-api .tw tbody td::before, #modal-revoked-keys .tw tbody td::before { content: attr(data-label); flex: 0 0 96px; max-width: 40%; margin: 0; padding-top: 2px; font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--t3); font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; line-height: 1.5; text-align: start; }
+  #t-api .tw tbody td[data-label=""]::before, #modal-revoked-keys .tw tbody td[data-label=""]::before { display: none; }
+  #t-api .tw tbody td[data-label=""], #modal-revoked-keys .tw tbody td[data-label=""] { justify-content: flex-end; padding-top: 14px !important; padding-bottom: 2px !important; }
+  #t-api .tw tbody td:first-child, #modal-revoked-keys .tw tbody td:first-child { display: block !important; text-align: start !important; font-size: .96rem !important; font-weight: 800 !important; color: var(--t1); padding: 0 0 14px !important; margin-bottom: 2px; border-bottom: 1px dashed var(--bw); line-height: 1.4; }
+  #t-api .tw tbody td:first-child::before, #modal-revoked-keys .tw tbody td:first-child::before { display: none; }
+  #t-api .tw .tw-link, #modal-revoked-keys .tw .tw-link { display: inline-block; max-width: 100%; line-height: 1.55; overflow-wrap: anywhere; word-break: break-word; text-align: end; }
+  #t-api .tw .tw-link-danger, #modal-revoked-keys .tw .tw-link-danger { display: inline-flex; align-items: center; min-height: 34px; margin-top: 0; }
+  #t-api .tw .btn, #modal-revoked-keys .tw .btn { white-space: nowrap; max-width: 100%; }
 }
 
 html body .wh-docs { margin: 18px 2px 0; font-size: .86rem; color: var(--t3); }
