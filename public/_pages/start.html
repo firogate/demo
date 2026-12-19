@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FiroGate Demo</title>
+<title>Demo</title>
 <meta name="description" content="Try FiroGate in your browser. No real FIRO, nothing to install.">
 <link rel="icon" href="/static/favicon.ico">
 <link rel="preload" href="/static/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,16 +29,16 @@
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
   .top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 72px; }
   .brand { font-family: var(--font-d); font-weight: 700; font-size: 1.3rem; letter-spacing: -.03em; }
-  .brand b { color: #9B1C2E; }
+  .brand b { color: #EF4444; }
   .brand span { margin-inline-start: 8px; padding: 3px 9px; border-radius: 0; background: var(--brand); color: var(--ink); font-family: var(--font); font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; vertical-align: 2px; border: 2px solid #031517; box-shadow: 2px 2px 0 rgba(0,0,0,.12); }
   .top nav { display: flex; gap: 4px; }
   .top nav a { padding: 8px 12px; border-radius: 0; font-size: .82rem; color: var(--text-2); font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; }
-  .top nav a:hover { color: var(--text); background: var(--surface); box-shadow: inset 0 -2px 0 #9B1C2E; }
+  .top nav a:hover { color: var(--text); background: var(--surface); box-shadow: inset 0 -2px 0 #EF4444; }
   .hero-box { position: relative; overflow: hidden; }
   .hero { position: relative; z-index: 1; padding: 96px 20px 88px; }
   .globe { position: absolute; z-index: 0; top: 50%; right: max(-140px, calc(50% - 640px)); transform: translateY(-50%); width: 620px; height: 620px; color: var(--accent); --globe-hop: #FFFFFF; pointer-events: none; }
   h1 { margin: 0 0 16px; max-width: 600px; font-family: var(--font-d); font-size: clamp(2.6rem, 6.5vw, 4.6rem); line-height: 1; letter-spacing: -.045em; font-weight: 600; }
-  h1 em { font-style: normal; color: #9B1C2E; }
+  h1 em { font-style: normal; color: #EF4444; }
   .hero p { margin: 0; max-width: 440px; color: var(--text-2); font-size: 1.15rem; }
   .cta { display: flex; justify-content: flex-start; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 0; border: 2px solid var(--border-2); font: 800 .9rem var(--mono); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; box-shadow: 3px 3px 0 rgba(0,0,0,.12); }
@@ -79,7 +79,7 @@
 </head>
 <body>
 <header class="wrap top">
-  <a class="brand" href="/"><b>Firo</b>Gate<span>Demo</span></a>
+  <a class="brand" href="/"><span>Demo</span></a>
   <nav>
     <a href="/docs">API docs</a>
     <a href="https://github.com/firogate/demo" target="_blank" rel="noopener">Source</a>
