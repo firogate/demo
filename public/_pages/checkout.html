@@ -60,6 +60,18 @@
     }
     body { font-family: var(--font-sans); }
     code, pre, .mono { font-family: var(--font-mono); }
+
+  /* v2 payment summary (synced with firogate-ce) */
+  #v2-themes .v2-sum{margin-top:12px;display:flex;flex-direction:column;gap:0;font-size:12px;line-height:1.35}
+  #v2-themes .v2-sum-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid rgba(128,128,128,.18)}
+  #v2-themes .v2-sum-row:last-child{border-bottom:none}
+  #v2-themes .v2-sum-row span:first-child{opacity:.7}
+  #v2-themes .v2-sum-row b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  #v2-themes .v2-sum-row.v2-total-row b{font-size:13px}
+  #v2-themes .timer:not(.v2-sum-timer){display:none !important}
+  #v2-themes .tm:has(.timer:not(.v2-sum-timer)), #v2-themes .timerpill:has(.timer:not(.v2-sum-timer)){display:none !important}
+  #v2-themes .cw:not(.v2-sum-cw){display:none !important}
+  #v2-themes .fiat:not(.v2-sum-fiat),#v2-themes .v2-fiat:not(.v2-sum-fiat){display:none !important}
   </style>
   <link rel="stylesheet" href="/static/css/main.css?v=955d91d528">
   <link rel="stylesheet" href="/static/css/i18n.css?v=a8d420e0c2">
@@ -2141,6 +2153,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="qrbox"><svg class="qr" viewBox="0 0 25 25" data-dark="#232323" data-light="#ffffff"></svg></div>
   <div class="c" style="font-size:10px">expires in <b class="timer">—</b></div>
   <div class="barcode"></div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
 <button class="cxbtn" data-cancel>CANCEL ORDER</button>
 <div class="done"><svg class="dcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><path d="M40 62l14 14 28-32"/></svg><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div><div class="rstamp">PAID</div></div>
@@ -2159,7 +2180,16 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
     </div>
     <div class="addrg"><span class="addr-txt" style="flex:1">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#111111" data-light="#ffffff"></svg></div>
-    <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
+    <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
+  <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
     <button class="cxbtn" data-cancel>Cancel payment</button>
   </div>
 </div></section>
@@ -2175,7 +2205,16 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
     </div>
     <div class="addrb"><span class="lbl">SEND TO</span><span class="addr-txt">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#111111" data-light="#ffffff"></svg></div>
-    <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
+    <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
+  <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
     <button class="cxbtn" data-cancel>Cancel.</button>
   </div>
 <div class="done"><div class="dbox"><svg viewBox="0 0 120 120"><path d="M34 62l18 18 34-40"/></svg></div><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2190,6 +2229,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
   <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#e9d9ae" data-light="#131110"></svg></div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <button class="cxbtn" data-cancel>Cancel Order</button>
   <div class="tm">EXPIRES IN <b class="timer">—</b></div>
@@ -2205,6 +2253,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   </div>
   <div class="addr"><span class="addr-txt" style="flex:1">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#3c2a21" data-light="#ffffff"></svg></div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <button class="cxbtn" data-cancel>Cancel order</button>
   <div class="steps"><span class="stp on"></span><span class="stp"></span><span class="stp"></span></div>
@@ -2244,6 +2301,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
     </div>
   </div>
   <div class="addr"><span class="addr-txt" style="flex:1">—</span><button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <button class="cxbtn" data-cancel>Cancel payment</button>
 <div class="done"><svg class="dcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><path d="M40 62l14 14 28-32"/></svg><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2262,6 +2328,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
     </dl>
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#111111" data-light="#ffffff"></svg></div>
   </div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <button class="cxbtn" data-cancel>Cancel</button>
 <div class="done"><svg class="dcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><path d="M40 62l14 14 28-32"/></svg><div class="dt1">Payment confirmed</div><div class="dt2">Your payment has been received.</div></div>
@@ -2279,6 +2354,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
     <div>
       <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
     </div>
+  </div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
   </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <button class="cxbtn" data-cancel>CANCEL ORDER</button>
@@ -2328,6 +2412,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="mer"><b class="v2-merchant">Store</b>Invoice <span class="v2-order">—</span></div>
   <div class="amt"><b class="v2-amount skel-shimmer">—</b> FIRO</div>
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#0b0e1a" data-light="#ffffff"></svg></div>
@@ -2347,6 +2440,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="amt"><span class="v2-amount skel-shimmer">—</span> FIRO</div>
   <div class="fiat"><span class="v2-fiat skel-shimmer">—</span></div>
   <div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#123a6b" data-light="#ffffff"></svg></div>
@@ -2378,6 +2480,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="store v2-merchant">Store</div>
   <div class="amt"><b class="v2-amount skel-shimmer">—</b> FIRO</div>
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
     <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#1f1f1f" data-light="#ffffff"></svg></div>
@@ -2394,6 +2505,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
     <div class="chip"></div>
     <div class="amt"><span class="v2-amount skel-shimmer">—</span> <small>FIRO</small></div>
     <div class="to"><span>TO: <span class="v2-merchant">STORE</span></span><span>INV <span class="v2-order">—</span></span></div>
+  </div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
   </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
@@ -2413,6 +2533,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="inv">INVOICE № <span class="v2-order">—</span></div>
   <div class="amt"><span class="v2-amount skel-shimmer">—</span> <span>FIRO</span></div>
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#101012" data-light="#f2e6b8"></svg></div>
   <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
@@ -2430,6 +2559,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="bubble">
     <div class="amt"><span class="v2-amount skel-shimmer">—</span> FIRO</div>
     <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
+  </div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
   </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="row">
@@ -2609,6 +2747,15 @@ body.fg-curr-off .meta > span:has(> .v2-fiat),body.fg-price-none .meta > span:ha
   <div class="inv">ORDER № <span class="v2-order">—</span></div>
   <div class="amt"><span class="v2-amount skel-shimmer">—</span> <span>FIRO</span></div>
   <div class="fiat v2-fiat skel-shimmer">—</div><div class="cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="cwm"></div></div>
+  <div class="v2-sum">
+    <div class="v2-sum-row"><span data-i18n="requiredAmount">Amount</span><b class="v2-sum-total">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="receivedAmount">Paid</span><b class="v2-sum-received">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="remainingAmount">Due</span><b class="v2-sum-remaining">—</b></div>
+    <div class="v2-sum-row v2-total-row"><span data-i18n="totalAmount">Total Amount</span><b class="v2-sum-grandtotal">—</b></div>
+    <div class="v2-sum-row"><span data-i18n="expiresOn">Expires in</span><b class="v2-sum-timer timer">—</b></div>
+    <div class="v2-sum-row"><span>Payment ID</span><b class="v2-sum-payid">—</b></div>
+    <div class="v2-sum-row v2-price-row"><span data-i18n="currencyPrice">Order value</span><span style="display:inline-flex;align-items:center;gap:8px"><b class="v2-fiat v2-sum-fiat skel-shimmer">—</b><span class="cw v2-sum-cw"><button class="cwb" data-cw><span class="cwc">USD</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="cwm"></span></span></span></div>
+  </div>
   <div class="flow"><span class="ld"><i></i></span><span class="fx">Awaiting payment</span></div>
   <div class="qrwrap"><svg class="qr" viewBox="0 0 25 25" data-dark="#2b2118" data-light="#ffffff"></svg></div>
   <div class="addr addr-txt">—<button class="cp" data-copy aria-label="Copy address"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
@@ -4270,21 +4417,31 @@ function updateProgress(d) {
 
 function updatePartialBlock(d) {
   const block = document.getElementById('pay-partial-block');
-  if (!block) return;
-  if (d.display_status === 'partially_paid') {
-    block.style.display = '';
-    const total = d.amount_firo || 0;
-    const received = d.amount_received || 0;
-    const remaining = Math.max(0, total - received);
+  const total = (d && d.amount_firo) || 0;
+  const received = (d && d.amount_received) || 0;
+  const remaining = Math.max(0, total - received);
+  if (block) {
+    block.style.display = (d && d.display_status === 'partially_paid') ? '' : 'none';
     const totalEl = document.getElementById('pay-amt-total');
     const recvEl  = document.getElementById('pay-amt-received');
     const remEl   = document.getElementById('pay-amt-remaining');
     if (totalEl) totalEl.textContent = fmtFiro(total) + ' FIRO';
     if (recvEl)  recvEl.textContent  = fmtFiro(received) + ' FIRO';
     if (remEl)   remEl.textContent   = fmtFiro(remaining) + ' FIRO';
-  } else {
-    block.style.display = 'none';
   }
+  const shortPayId = (((d && (d.id || d.payment_id)) || (typeof payData !== 'undefined' && payData && (payData.id || payData.payment_id)) || (window.location.pathname.split('/').filter(Boolean).pop() || '')).toString().slice(0, 8) || '—');
+  const payIdShortEl = document.getElementById('st-payment-id');
+  if (payIdShortEl) payIdShortEl.textContent = shortPayId;
+  try {
+    var tAmt = fmtFiro(total) + ' FIRO';
+    var rAmt = fmtFiro(received) + ' FIRO';
+    var remAmt = fmtFiro(remaining) + ' FIRO';
+    document.querySelectorAll('.v2-sum-total').forEach(function(el){ el.textContent = tAmt; });
+    document.querySelectorAll('.v2-sum-received').forEach(function(el){ el.textContent = rAmt; });
+    document.querySelectorAll('.v2-sum-remaining').forEach(function(el){ el.textContent = remAmt; });
+    document.querySelectorAll('.v2-sum-grandtotal').forEach(function(el){ el.textContent = tAmt; });
+    document.querySelectorAll('.v2-sum-payid').forEach(function(el){ el.textContent = shortPayId; });
+  } catch(e) {}
 }
 
 function safeRedirect(url) {
@@ -4633,6 +4790,14 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+// Sync v2 summary timers from main timer
+setInterval(function(){
+  var t=document.getElementById('pay-timer'); if(!t) return;
+  var v=t.textContent;
+  document.querySelectorAll('.v2-sum-timer').forEach(function(el){ if(el!==t) el.textContent=v; });
+}, 1000);
+
 </script>
 
   <script>
