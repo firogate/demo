@@ -5623,7 +5623,7 @@ async function loadTheme() {
   const r = await API.get('/api/theme');
   if (!r || r.error) {
     _renderPresets(presetList, 'firogate');
-    _loadThemeImages(function(){ _initLayoutPicker('stripe'); });
+    _loadThemeImages(function(){ _initLayoutPicker('fintech'); });
     return;
   }
 
@@ -5671,7 +5671,7 @@ async function loadTheme() {
     else { bgPrev.style.backgroundImage = ''; bgPrev.textContent = window.t ? window.t('None') : 'None'; }
   }
   _v2Colors = Object.assign({}, s.theme_v2_colors || {});
-  var _savedLayout = s.checkout_layout || 'fintech';
+  var _savedLayout = (s.checkout_layout && s.checkout_layout !== 'stripe') ? s.checkout_layout : 'fintech';
   _loadThemeImages(function(){ _initLayoutPicker(_savedLayout); });
   loadLogoPreview();
 }
@@ -5742,7 +5742,7 @@ async function removeBg() {
   } catch (e) { Toast.error(window.t ? window.t('Could not remove background.') : 'Could not remove background.'); }
 }
 
-var _activeLayout = 'stripe';
+var _activeLayout = 'fintech';
 var _v2Colors = {};
 
 function _getThemeBody() {
@@ -5812,7 +5812,7 @@ function _loadThemeImages(cb) {
 
 function _initLayoutPicker(currentLayout) {
   _closeV2ColorPopover();
-  _activeLayout = currentLayout || 'fintech';
+  _activeLayout = (currentLayout && currentLayout !== 'stripe') ? currentLayout : 'fintech';
   var container = document.getElementById('layout-picker');
   if (!container) return;
   container.innerHTML = '';

@@ -63,7 +63,7 @@ export const pages = {
     if (body === null) return html('Not found', 404);
     body = body.replace('@@PAYMENT_ID@@', id);
     const layout = url.searchParams.get('layout') || '';
-    if (id === 'preview' && layout && layout !== 'stripe') body = body.replace('</head>', PREVIEW_CSS + '</head>');
+    if (id === 'preview') body = body.replace('</head>', PREVIEW_CSS + '</head>');
     return html(body);
   },
 
