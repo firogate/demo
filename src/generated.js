@@ -15,4 +15,4 @@ export const THUMBNAILS = {
   "receipt": "/static/images/themes/receipt.jpg?v=b6f8cf2c",
   "swiss": "/static/images/themes/swiss.jpg?v=2f71792e",
 };
-export const APP_VERSION = "0.1.5";
+export const APP_VERSION = "0.1.8";
