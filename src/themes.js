@@ -44,10 +44,9 @@ export const PRESETS = {
 };
 
 export const VALID_LAYOUTS = new Set([
-  'stripe', 'receipt', 'glass', 'brutalist', 'luxury', 'playful',
-  'newspaper', 'cyberpunk', 'swiss', 'pixel', 'boarding_pass', 'zen',
-  'aurora', 'blueprint', 'botanical', 'eink', 'fintech', 'artdeco', 'comic', 'vaporwave',
-  'delivery', 'candy', 'beauty', 'princess', 'boutique', 'chalkboard', 'gym', 'vinyl',
+  'receipt', 'glass', 'brutalist', 'luxury', 'playful',
+  'cyberpunk', 'swiss', 'pixel', 'aurora', 'blueprint', 'eink',
+  'fintech', 'artdeco', 'comic', 'gym',
 ]);
 
 const HEX = /^#[0-9A-Fa-f]{6}$/;
@@ -163,7 +162,7 @@ export function themeFromSandbox(sb) {
   theme.bg_image = t.theme_bg_image || '';
   theme.bg_overlay = safeOverlay(t.theme_bg_overlay) || '70';
   theme.theme_id = t.theme_id || DEFAULT_THEME_ID;
-  theme.checkout_layout = VALID_LAYOUTS.has(t.checkout_layout) ? t.checkout_layout : 'stripe';
+  theme.checkout_layout = VALID_LAYOUTS.has(t.checkout_layout) ? t.checkout_layout : 'fintech';
   theme.v2_colors = t.theme_v2_colors_json || {};
   return theme;
 }

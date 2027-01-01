@@ -592,7 +592,7 @@ export const theme = {
         theme_success_msg: t.theme_success_msg || null, theme_cancel_msg: t.theme_cancel_msg || null,
         theme_qr_position: t.theme_qr_position || 'bottom', theme_cancel_position: t.theme_cancel_position || 'bottom',
         theme_bg_image: t.theme_bg_image || null, theme_bg_overlay: t.theme_bg_overlay || '70',
-        checkout_layout: t.checkout_layout || 'stripe', theme_v2_colors: resolved.v2_colors || {},
+        checkout_layout: t.checkout_layout || 'fintech', theme_v2_colors: resolved.v2_colors || {},
       },
       resolved,
     });
